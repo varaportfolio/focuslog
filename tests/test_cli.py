@@ -75,6 +75,38 @@ class CliTestCase(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("coding 45m", out)
 
+    def test_stats_file_flag_reads_bundled_sample_dataset(self) -> None:
+        sample = Path(__file__).resolve().parents[1] / "examples" / "sample_focuslog.json"
+        code, out, _ = self.run_cli(["stats", "--no-color", "--file", str(sample)])
+        self.assertEqual(code, 0)
+        self.assertIn("7-day focus tracker", out)
+        self.assertIn("LAST 7 DAYS", out)
+        self.assertIn("7-day total", out)
+
+    def test_stats_file_flag_leaves_default_store_untouched(self) -> None:
+        sample = Path(__file__).resolve().parents[1] / "examples" / "sample_focuslog.json"
+        code, _, _ = self.run_cli(["stats", "--no-color", "--file", str(sample)])
+        self.assertEqual(code, 0)
+        self.assertFalse(self.path.exists())
+
+    def test_add_file_flag_writes_custom_store(self) -> None:
+        custom = Path(self._tempdir.name) / "custom.json"
+        code, out, _ = self.run_cli(
+            ["add", "Custom store task", "25", "--tag", "demo", "--file", str(custom)]
+        )
+        self.assertEqual(code, 0)
+        self.assertIn("Logged", out)
+        self.assertEqual(len(load_entries(custom)), 1)
+        self.assertFalse(self.path.exists())
+
+    def test_seed_file_flag_writes_custom_store(self) -> None:
+        custom = Path(self._tempdir.name) / "seed.json"
+        code, out, _ = self.run_cli(["seed", "--no-color", "--file", str(custom)])
+        self.assertEqual(code, 0)
+        self.assertIn("Seeded", out)
+        self.assertGreaterEqual(len(load_entries(custom)), 20)
+        self.assertFalse(self.path.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "task": "Deep work: storage layer draft",
+      "minutes": 50,
+      "tag": "coding",
+      "timestamp": "2026-12-01T09:00:00"
+    },
+    {
+      "task": "Review PR #12",
+      "minutes": 25,
+      "tag": "review",
+      "timestamp": "2026-12-01T10:30:00"
+    },
+    {
+      "task": "Inbox zero",
+      "minutes": 15,
+      "tag": "admin",
+      "timestamp": "2026-12-01T13:30:00"
+    },
+    {
+      "task": "Read: Refactoring, ch. 3",
+      "minutes": 30,
+      "tag": "learning",
+      "timestamp": "2026-12-01T15:00:00"
+    },
+    {
+      "task": "Deep work: CLI scaffolding",
+      "minutes": 55,
+      "tag": "coding",
+      "timestamp": "2026-12-02T08:45:00"
+    },
+    {
+      "task": "Standup + sprint planning",
+      "minutes": 20,
+      "tag": "meetings",
+      "timestamp": "2026-12-02T11:00:00"
+    },
+    {
+      "task": "Draft release notes",
+      "minutes": 30,
+      "tag": "writing",
+      "timestamp": "2026-12-02T16:15:00"
+    },
+    {
+      "task": "Deep work: stats aggregation",
+      "minutes": 70,
+      "tag": "coding",
+      "timestamp": "2026-12-03T09:30:00"
+    },
+    {
+      "task": "Walk + reset",
+      "minutes": 20,
+      "tag": "break",
+      "timestamp": "2026-12-03T12:45:00"
+    },
+    {
+      "task": "Bug triage",
+      "minutes": 25,
+      "tag": "admin",
+      "timestamp": "2026-12-03T14:30:00"
+    },
+    {
+      "task": "Pair on tests",
+      "minutes": 40,
+      "tag": "coding",
+      "timestamp": "2026-12-03T17:00:00"
+    },
+    {
+      "task": "Deep work: ANSI chart rendering",
+      "minutes": 60,
+      "tag": "coding",
+      "timestamp": "2026-12-04T10:00:00"
+    },
+    {
+      "task": "Design sync",
+      "minutes": 30,
+      "tag": "meetings",
+      "timestamp": "2026-12-04T13:00:00"
+    },
+    {
+      "task": "Docs pass",
+      "minutes": 25,
+      "tag": "writing",
+      "timestamp": "2026-12-04T15:30:00"
+    },
+    {
+      "task": "Deep work: storage refactor",
+      "minutes": 80,
+      "tag": "coding",
+      "timestamp": "2026-12-05T08:30:00"
+    },
+    {
+      "task": "Email + calendar",
+      "minutes": 20,
+      "tag": "admin",
+      "timestamp": "2026-12-05T11:15:00"
+    },
+    {
+      "task": "Read: typing deep dive",
+      "minutes": 35,
+      "tag": "learning",
+      "timestamp": "2026-12-05T14:00:00"
+    },
+    {
+      "task": "Retro notes",
+      "minutes": 20,
+      "tag": "writing",
+      "timestamp": "2026-12-05T16:30:00"
+    },
+    {
+      "task": "Deep work: seed data + demo path",
+      "minutes": 65,
+      "tag": "coding",
+      "timestamp": "2026-12-06T09:00:00"
+    },
+    {
+      "task": "Code review: PR #42",
+      "minutes": 30,
+      "tag": "review",
+      "timestamp": "2026-12-06T11:30:00"
+    },
+    {
+      "task": "Focus block: bugfix window",
+      "minutes": 45,
+      "tag": "coding",
+      "timestamp": "2026-12-06T13:45:00"
+    },
+    {
+      "task": "Plan tomorrow",
+      "minutes": 15,
+      "tag": "admin",
+      "timestamp": "2026-12-06T16:00:00"
+    },
+    {
+      "task": "Deep work: ship v0.1",
+      "minutes": 45,
+      "tag": "coding",
+      "timestamp": "2026-12-07T08:10:00"
+    },
+    {
+      "task": "Review AGENTS.md follow-ups",
+      "minutes": 20,
+      "tag": "review",
+      "timestamp": "2026-12-07T09:50:00"
+    },
+    {
+      "task": "Write README quickstart",
+      "minutes": 25,
+      "tag": "writing",
+      "timestamp": "2026-12-07T11:05:00"
+    },
+    {
+      "task": "Live OpenCode Demo",
+      "minutes": 30,
+      "tag": "demo",
+      "timestamp": "2026-12-07T11:35:42"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import argparse
 import os
 import sys
 from datetime import date
+from pathlib import Path
 from typing import Sequence
 
 from focuslog.storage import (
@@ -258,11 +259,11 @@ def _stats_lines(totals: Sequence[DayTotal], today_sessions: int, style: Style) 
 def _cmd_add(args: argparse.Namespace, style: Style) -> int:
     """Handle ``focuslog add``."""
     try:
-        entry = add_entry(args.task, args.minutes, args.tag)
+        entry = add_entry(args.task, args.minutes, args.tag, path=args.file)
     except ValueError as exc:
         print(f"  error: {exc}", file=sys.stderr)
         return 2
-    totals = daily_totals(load_entries(), days=DAYS, today=date.today())
+    totals = daily_totals(load_entries(args.file), days=DAYS, today=date.today())
     today_total = totals[-1].minutes
     percent = round(today_total / DAILY_TARGET_MINUTES * 100)
     task_label = style.bold('"' + entry.task + '"')
@@ -276,7 +277,7 @@ def _cmd_add(args: argparse.Namespace, style: Style) -> int:
 
 def _cmd_seed(args: argparse.Namespace, style: Style) -> int:
     """Handle ``focuslog seed``."""
-    entries = seed_demo_data()
+    entries = seed_demo_data(args.file)
     totals = daily_totals(entries, days=DAYS, today=date.today())
     total_minutes = sum(item.minutes for item in totals)
     print(
@@ -287,13 +288,19 @@ def _cmd_seed(args: argparse.Namespace, style: Style) -> int:
         f"  {total_minutes}m total · today {totals[-1].minutes}m / "
         f"{DAILY_TARGET_MINUTES}m"
     )
-    print(f"  Next: {style.paint(ACCENT, 'python -m focuslog stats')}")
+    if args.file is not None:
+        print(f"  Store: {args.file}")
+        print(
+            f"  Next: {style.paint(ACCENT, f'python -m focuslog stats --file {args.file}')}"
+        )
+    else:
+        print(f"  Next: {style.paint(ACCENT, 'python -m focuslog stats')}")
     return 0
 
 
 def _cmd_stats(args: argparse.Namespace, style: Style) -> int:
     """Handle ``focuslog stats``."""
-    entries = load_entries()
+    entries = load_entries(args.file)
     today = date.today()
     totals = daily_totals(entries, days=DAYS, today=today)
     today_sessions = sum(1 for entry in entries if entry.day == today)
@@ -309,6 +316,13 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="disable ANSI colours (also honours the NO_COLOR env var)",
     )
+    common.add_argument(
+        "--file",
+        type=Path,
+        default=None,
+        metavar="PATH",
+        help="use a custom JSON store instead of ~/.focuslog.json",
+    )
 
     parser = argparse.ArgumentParser(
         prog="focuslog",
@@ -317,7 +331,8 @@ def build_parser() -> argparse.ArgumentParser:
             "examples:\n"
             '  python -m focuslog add "Deep work: parser" 45 --tag coding\n'
             "  python -m focuslog seed\n"
-            "  python -m focuslog stats"
+            "  python -m focuslog stats\n"
+            "  python -m focuslog stats --file examples/sample_focuslog.json"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )

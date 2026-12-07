@@ -212,5 +212,19 @@ class SeedDemoDataTests(StorageTestCase):
         self.assertEqual(first, second)
 
 
+class SampleDatasetTests(unittest.TestCase):
+    def test_bundled_sample_dataset_is_valid(self) -> None:
+        sample = Path(__file__).resolve().parents[1] / "examples" / "sample_focuslog.json"
+        self.assertTrue(sample.exists(), "examples/sample_focuslog.json is missing")
+        entries = load_entries(sample)
+        self.assertGreaterEqual(len(entries), 25)
+        self.assertTrue(all(entry.minutes > 0 for entry in entries))
+        self.assertIn("coding", {entry.tag for entry in entries})
+        self.assertEqual(
+            datetime.fromisoformat(entries[0].timestamp).date(),
+            entries[0].day,
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
