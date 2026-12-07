@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>FocusLog · Focus dashboard</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2358a6ff'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='36' font-weight='700' text-anchor='middle' fill='%230b0f17'%3EF%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div class="glow glow--one" aria-hidden="true"></div>
+    <div class="glow glow--two" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <div>
+          <h1>FocusLog</h1>
+          <p class="tagline">Deep work, measured.</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="status" class="status status--syncing" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="statusText">Connecting…</span>
+        </span>
+        <button id="seedBtn" class="btn btn--ghost" type="button">Seed Demo Data</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card card--today" aria-labelledby="todayTitle">
+        <div class="card-head">
+          <h2 id="todayTitle">Today's Progress</h2>
+          <span id="todayDate" class="muted"></span>
+        </div>
+        <p class="big">
+          <span id="todayMinutes">0</span><span class="unit">m</span>
+        </p>
+        <p class="muted today-sub">
+          of <span id="targetMinutes">120</span>m target ·
+          <span id="todaySessions">0</span> sessions
+        </p>
+        <div
+          id="progress"
+          class="progress"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="120"
+          aria-valuenow="0"
+          aria-labelledby="todayTitle"
+        >
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="progressPercent">0%</span>
+          <span id="progressStatus">Let's get started</span>
+        </div>
+      </section>
+
+      <section class="card card--chart" aria-labelledby="chartTitle">
+        <div class="card-head">
+          <h2 id="chartTitle">7-Day Focus</h2>
+          <span id="chartTotal" class="muted"></span>
+        </div>
+        <div id="chartWrap" class="chart-wrap">
+          <canvas id="chart" height="260" role="img" aria-label="Bar chart of focus minutes over the last seven days"></canvas>
+          <div id="chartTip" class="chart-tooltip" hidden></div>
+        </div>
+        <ul id="legend" class="legend" aria-label="Tag legend"></ul>
+      </section>
+
+      <section class="card card--form" aria-labelledby="formTitle">
+        <div class="card-head">
+          <h2 id="formTitle">Log Session</h2>
+        </div>
+        <form id="sessionForm" novalidate>
+          <label class="field">
+            <span>Task</span>
+            <input
+              id="taskInput"
+              name="task"
+              type="text"
+              placeholder="Deep work: ship the dashboard"
+              maxlength="200"
+              autocomplete="off"
+              required
+            />
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Minutes</span>
+              <input
+                id="minutesInput"
+                name="minutes"
+                type="number"
+                min="1"
+                max="1440"
+                step="1"
+                value="45"
+                required
+              />
+            </label>
+            <label class="field">
+              <span>Tag</span>
+              <input
+                id="tagInput"
+                name="tag"
+                type="text"
+                list="tagOptions"
+                value="coding"
+                maxlength="40"
+                autocomplete="off"
+              />
+              <datalist id="tagOptions">
+                <option value="coding"></option>
+                <option value="review"></option>
+                <option value="writing"></option>
+                <option value="admin"></option>
+                <option value="learning"></option>
+                <option value="meetings"></option>
+                <option value="break"></option>
+                <option value="demo"></option>
+              </datalist>
+            </label>
+          </div>
+          <p id="formHint" class="form-hint" role="status" aria-live="polite"></p>
+          <button id="submitBtn" class="btn btn--primary" type="submit">Add Session</button>
+        </form>
+      </section>
+
+      <section class="card card--sessions" aria-labelledby="sessionsTitle">
+        <div class="card-head">
+          <h2 id="sessionsTitle">Recent Sessions</h2>
+          <span id="sessionCount" class="muted"></span>
+        </div>
+        <ul id="sessionList" class="session-list">
+          <li class="empty">Loading…</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      FocusLog · data stored locally in <code>~/.focuslog.json</code> ·
+      <a href="/docs" target="_blank" rel="noreferrer">API docs</a>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
